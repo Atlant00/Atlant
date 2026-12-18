@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000"><meta name="description" content="Atlant — личный тренировочный трекер">
+<title>Atlant</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png" type="image/png"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section id="welcome" class="welcome" aria-label="Приветствие">
+  <div class="welcome-art"><img class="atlas-full" src="atlas.png" alt="Атлант держит Землю"><img class="earth-zoom" src="atlas.png" alt="" aria-hidden="true"></div>
+  <div class="welcome-copy"><p class="eyebrow">PERSONAL TRAINING TRACKER</p><h1>Привет, <span>Atlant!</span></h1><p>Сила строится постоянством.</p><button id="enterApp" class="glow-button">Начать</button></div>
+</section>
+<div id="app" class="app-shell" hidden>
+<header class="topbar"><div class="brand"><div class="eyebrow">PERSONAL TRAINING TRACKER</div><h1 id="appTitle">Atlant</h1></div><button class="icon-button" id="settingsOpen" aria-label="Настройки">⚙</button></header>
+<section class="stats panel">
+  <div class="section-title"><div><div class="eyebrow">ТВОЯ ДИНАМИКА</div><h2>Выполнение</h2></div><strong id="overallPercent" class="neon-number">0%</strong></div>
+  <div class="periods" role="group" aria-label="Период статистики"><button data-period="week" class="period active">Неделя</button><button data-period="month" class="period">Месяц</button><button data-period="year" class="period">Год</button><button data-period="custom" class="period">Период</button></div>
+  <div id="customDates" class="custom-dates" hidden><label>С <input id="dateFrom" type="date"></label><label>По <input id="dateTo" type="date"></label><button id="applyDates" class="small-button">Показать</button></div>
+  <div class="chart-wrap"><canvas id="statsChart" height="170" aria-label="График выполнения"></canvas></div>
+  <div class="stats-foot"><span id="periodCaption">За последние 7 дней</span><strong id="periodCount">0 / 0 выполнено</strong></div>
+</section>
+<section class="workout panel">
+  <div class="date-row"><button id="prevDate" class="date-arrow" aria-label="Предыдущий день">‹</button><div><div class="eyebrow">ПЛАН НА ДЕНЬ</div><h2 id="dateLabel"></h2></div><button id="nextDate" class="date-arrow" aria-label="Следующий день">›</button></div>
+  <div class="day-tabs" id="dayTabs" aria-label="Дни недели"></div>
+  <div class="summary-line"><span id="daySubtitle" class="muted"></span><span id="dayProgress" class="neon-number">0%</span></div>
+  <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+  <div class="summary-line small muted"><span id="progressCount">0 из 0</span><span id="itemCount">0 упражнений</span></div>
+  <div class="section-title exercises-heading"><h3>УПРАЖНЕНИЯ</h3><button class="text-button" id="addExercise">＋ Добавить</button></div>
+  <div id="exerciseList" class="exercise-list"></div>
+  <div class="bottom-actions"><button id="resetDay" class="secondary-button">Сбросить день</button><button id="todayButton" class="primary-button">Сегодня</button></div>
+</section>
+<p class="footer-note">Отметки сохраняются по датам на этом устройстве. Делай резервные копии регулярно.</p>
+</div>
+<dialog id="editDialog" class="dialog"><form id="exerciseForm">
+  <div class="dialog-head"><h2 id="dialogTitle">Упражнение</h2><button type="button" class="close-button" data-close="editDialog">×</button></div>
+  <label>Название<input id="exerciseName" maxlength="100" required></label>
+  <div class="form-grid"><label>Подходы<input id="exerciseSets" maxlength="30" placeholder="3"></label><label>Повторения / время<input id="exerciseReps" maxlength="40" placeholder="10 или 30 с."></label></div>
+  <label>Вес / дополнительная информация<input id="exerciseNote" maxlength="100" placeholder="Например, гиря 16 кг"></label>
+  <label class="toggle-label"><input id="exerciseHard" type="checkbox"><span>Сложное упражнение — красный неон</span></label>
+  <p class="hint">Сложность привязана к названию упражнения и автоматически отображается во всех днях, где оно встречается.</p>
+  <div class="dialog-actions"><button type="button" id="deleteExercise" class="secondary-button" hidden>Удалить</button><button type="button" class="secondary-button" data-close="editDialog">Отмена</button><button type="submit" class="primary-button">Сохранить</button></div>
+</form></dialog>
+<dialog id="settingsDialog" class="dialog"><form id="settingsForm">
+  <div class="dialog-head"><h2>Настройки</h2><button type="button" class="close-button" data-close="settingsDialog">×</button></div>
+  <label>Название приложения<input id="titleInput" maxlength="30" value="Atlant"></label>
+  <div class="dialog-actions"><button type="button" id="exportData" class="secondary-button">Экспорт данных</button><button type="button" id="importData" class="secondary-button">Импорт</button><button type="submit" class="primary-button">Сохранить</button></div>
+  <p class="hint">Данные хранятся локально в браузере. Экспортируй резервную копию перед сменой устройства или очисткой Safari.</p>
+</form></dialog>
+<input id="importFile" type="file" accept="application/json" hidden>
+<script src="app.js"></script>
+</body></html>
